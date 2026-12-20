@@ -1,0 +1,27 @@
+# Same as unet_ce_dice, but trained and validated on OEM resampled to 1 m/pixel
+# (scripts/make_cache_1m.py), the resolution of the GovMap exports.
+name: unet_1m
+seed: 42
+
+model:
+  base: 32              # channel width of the first level (7.8M parameters)
+
+data:
+  cache: data/cache_1m             # 1 m/pixel tiles (median 307 x 307 px)
+  norm_stats: configs/norm_stats_1m.yaml
+  crop: 256             # random crop per tile per epoch (decision 2026-12-01: fast loop;
+                        # 512 crops are ~2x slower per pixel on the GTX 1070 Ti)
+  augment: true         # flips + 90-degree rotations
+  num_workers: 4
+
+train:
+  split: train
+  epochs: 30            # ~40 s/epoch
+  batch_size: 16
+  lr: 1.0e-3            # AdamW, cosine decay to 0
+  weight_decay: 1.0e-4
+  loss: ce_dice         # CE + soft Dice (ablation 1)
+
+eval:
+  split: val            # model selection on val; test stays closed
+  every: 5              # full val takes ~67 s; the last epoch is always evaluated

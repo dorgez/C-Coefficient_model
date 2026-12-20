@@ -1,0 +1,44 @@
+# Runoff coefficient C per project class, chosen by Dor Gez (hydrologist).
+# Design storm from the Israel Planning Administration (Minhal HaTichnun).
+# Water is excluded from the weighted C (catchment area counts only land pixels).
+#
+# Weighted C of a catchment = sum(area_class * C_class) / sum(area_class)
+# Peak flow (rational method): Q [m3/s] = C * i [m/s] * A [m2]
+# SI units only. P and i below are in the IDF-curve units (mm, mm/h); src/hydrology.py converts them.
+# Runoff volume:              V [m3]   = C * P [m] * A [m2]
+
+design_storm:
+  return_period_years: 5
+  duration_min: 60
+  intensity_mm_per_h: 25     # 5-year, 60-minute rain (source below)
+  depth_mm: 25               # rain depth P for the volume V
+  source: "Israel Planning Administration (Minhal HaTichnun)"
+
+classes:
+  roof:
+    C: 1.0
+    C_min: 0.83
+    C_max: 1.0
+    source: "chosen by Dor Gez (hydrologist)"
+  road:
+    C: 0.8
+    C_min: 0.8
+    C_max: 0.8
+    source: "chosen by Dor Gez (hydrologist)"
+  developed:                   # cement OR compacted dirt (OEM "developed space"): use a wide range
+    C: 0.7
+    C_min: 0.6
+    C_max: 0.8
+    source: "chosen by Dor Gez (hydrologist)"
+  agriculture:
+    C: 0.5
+    C_min: 0.3
+    C_max: 0.7
+    source: "chosen by Dor Gez (hydrologist)"
+  green & soil:                # trees, grass, shrubs and bare soil
+    C: 0.35
+    C_min: 0.3
+    C_max: 0.35
+    source: "chosen by Dor Gez (hydrologist)"
+  water:
+    excluded: true

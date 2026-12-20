@@ -1,0 +1,33 @@
+[project]
+name = "c-coefficient-model"
+version = "0.1.0"
+description = "U-Net land-cover segmentation of aerial images, turned into runoff coefficient C and peak flow Q for Israeli cities"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "numpy",
+    "scipy",
+    "pandas",
+    "scikit-learn",
+    "rasterio",
+    "geopandas",
+    "shapely",
+    "pyyaml",
+    "matplotlib",
+    "tqdm",
+    "ipykernel",
+    "pytest",
+]
+
+# PyTorch build for CUDA 12.6: it still supports the GTX 1070 Ti (Pascal, sm_61).
+# Newer CUDA builds dropped Pascal, so the GPU would not work with them.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv]
+package = false

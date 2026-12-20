@@ -1,0 +1,4 @@
+# Data paths, relative to the repo root. data/ is gitignored.
+oem_root: data/raw/openearthmap/OpenEarthMap_wo_xBD
+outputs_dir: outputs
+cache_dir: data/cache          # tiles converted to .npy for fast training I/O

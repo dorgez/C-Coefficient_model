@@ -1,0 +1,18 @@
+name: rf_baseline
+seed: 42
+
+features:
+  windows: [5, 15]          # local mean / std window sizes, in pixels
+
+train:
+  split: train
+  pixels_per_class_per_image: 30   # class-balanced pixel sampling
+  n_estimators: 100
+  max_depth: 20
+  min_samples_leaf: 5
+  n_jobs: 16
+
+eval:
+  split: val                 # never test until the final models
+  pixels_per_image: 20000    # uniform random pixels per tile
+  figure_tiles: 3            # full-tile predictions saved as a figure

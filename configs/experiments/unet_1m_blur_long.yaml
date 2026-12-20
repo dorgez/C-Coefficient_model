@@ -1,0 +1,34 @@
+# Run A: unet_1m_blur trained longer (80 epochs instead of 30). The 30-epoch run was still
+# improving at its last epoch (val mIoU 0.474 -> 0.502 -> 0.518 at epochs 20, 25, 30).
+# Base: same as unet_ce_dice, but trained and validated on OEM resampled to 1 m/pixel
+# (scripts/make_cache_1m.py), the resolution of the GovMap exports.
+name: unet_1m_blur_long
+seed: 42
+
+model:
+  base: 32              # channel width of the first level (7.8M parameters)
+
+data:
+  cache: data/cache_1m             # 1 m/pixel tiles (median 307 x 307 px)
+  norm_stats: configs/norm_stats_1m.yaml
+  crop: 256             # random crop per tile per epoch (decision 2026-12-01: fast loop;
+                        # 512 crops are ~2x slower per pixel on the GTX 1070 Ti)
+  augment: true         # flips + 90-degree rotations
+  degrade:              # older, softer photos (the 2003 GovMap orthophoto ~ sigma 0.45)
+    p: 0.5              # share of crops degraded
+    sigma_min: 0.3      # Gaussian blur sigma in pixels, drawn per crop
+    sigma_max: 1.0
+    noise: 0.01         # max Gaussian noise std on the 0-1 scale (~2.5 grey levels)
+  num_workers: 4
+
+train:
+  split: train
+  epochs: 80            # ~32 s/epoch -> ~45 min
+  batch_size: 16
+  lr: 1.0e-3            # AdamW, cosine decay to 0
+  weight_decay: 1.0e-4
+  loss: ce_dice         # CE + soft Dice (ablation 1)
+
+eval:
+  split: val            # model selection on val; test stays closed
+  every: 5              # full val takes ~67 s; the last epoch is always evaluated

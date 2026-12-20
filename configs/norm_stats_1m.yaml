@@ -1,0 +1,9 @@
+mean:
+- 0.4612
+- 0.4725
+- 0.4159
+std:
+- 0.19
+- 0.1718
+- 0.1796
+note: RGB in [0, 1], train split resampled to 1 m/pixel

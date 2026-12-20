@@ -1,0 +1,9 @@
+mean:
+- 0.4648
+- 0.4749
+- 0.4162
+std:
+- 0.2005
+- 0.1825
+- 0.1888
+note: RGB in [0, 1], computed over all pixels of the train split

@@ -1,0 +1,30 @@
+# Data and model outputs: never commit imagery or checkpoints
+data/
+outputs/
+*.tif
+*.tiff
+*.pt
+*.pth
+*.ckpt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Local tooling
+.claude/settings.local.json
+CLAUDE.md
+
+# Private / local only: never upload
+tel_aviv_test/
+just_for_me.qgz
+docs/mapi_request_draft.md
+docs/data_access.md
+docs/progress.md
+splits/
+scripts/
+.vscode/
+.idea/
