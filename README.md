@@ -1,5 +1,14 @@
 # C-Coefficient Model
 
+**How much did twenty years of building raise the flood flow in Modi'in?** In the new
+neighbourhoods, the design peak flow rose by 34–46%.
+**[Read the full story on my blog →](https://dorgez.github.io/posts/modiin-unet/)**
+
+[![Modi'in in 2003 and 2026: aerial photos and the model's land-cover maps](reports/figures/modiin_2003_vs_2026.png)](https://dorgez.github.io/posts/modiin-unet/)
+
+*Modi'in in 2003 and 2026 on the ground mapped in every year: aerial photos (top) and the land-cover
+classes predicted by the model (bottom). Imagery: GovMap, Survey of Israel.*
+
 Segment aerial images of cities into 6 land-cover classes with a U-Net written in PyTorch, then turn the map into impervious fraction, runoff coefficient C, runoff volume and peak flow Q (rational method) for urban catchments in Israel.
 
 **Status:** work in progress. See [docs/progress.md](docs/progress.md).
@@ -44,7 +53,6 @@ Segment aerial images of cities into 6 land-cover classes with a U-Net written i
 - **Training data:** OpenEarthMap (Xia et al., WACV 2023), Zenodo record 7223446, under the
   licence of each source region. No OpenEarthMap imagery or labels are in this repository.
 - **Building footprints:** © OpenStreetMap contributors, ODbL.
-- Details: [docs/data_access.md](docs/data_access.md).
 
 ## Setup
 
