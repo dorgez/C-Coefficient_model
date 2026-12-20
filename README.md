@@ -11,8 +11,6 @@ classes predicted by the model (bottom). Imagery: GovMap, Survey of Israel.*
 
 Segment aerial images of cities into 6 land-cover classes with a U-Net written in PyTorch, then turn the map into impervious fraction, runoff coefficient C, runoff volume and peak flow Q (rational method) for urban catchments in Israel.
 
-**Status:** work in progress. See [docs/progress.md](docs/progress.md).
-
 ## How Israel imagery was used (read before any Israel result)
 
 - No Israeli pixel or label was used to train any model. Training uses only OpenEarthMap
